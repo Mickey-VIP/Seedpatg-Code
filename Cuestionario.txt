@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cuestionario de Evaluación Activa | SeedPath</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#adc6ff",
+                        "outline-variant": "#424754",
+                        "on-secondary-container": "#c4abff",
+                        "surface-dim": "#10131a",
+                        "on-primary": "#002e6a",
+                        "surface-tint": "#adc6ff",
+                        "surface-container": "#1d2026",
+                        "background": "#10131a",
+                        "tertiary-fixed": "#e1e0ff",
+                        "primary-container": "#4d8eff",
+                        "surface-container-high": "#272a31",
+                        "on-primary-fixed-variant": "#004395",
+                        "inverse-on-surface": "#2e3037",
+                        "on-secondary": "#3c0091",
+                        "surface-variant": "#32353c",
+                        "tertiary": "#c0c1ff",
+                        "on-tertiary-fixed": "#07006c",
+                        "on-secondary-fixed": "#23005c",
+                        "on-background": "#e1e2eb",
+                        "secondary-container": "#571bc1",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#1000a9",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#c2c6d6",
+                        "inverse-primary": "#005ac2",
+                        "on-primary-fixed": "#001a42",
+                        "primary-fixed": "#d8e2ff",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0b0e14",
+                        "surface-container-low": "#191c22",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "surface-bright": "#363940",
+                        "secondary": "#d0bcff",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "surface-container-highest": "#32353c",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "secondary-fixed": "#e9ddff",
+                        "inverse-surface": "#e1e2eb",
+                        "on-tertiary-container": "#0d0096",
+                        "on-surface": "#e1e2eb",
+                        "outline": "#8c909f",
+                        "error-container": "#93000a",
+                        "surface": "#10131a",
+                        "on-primary-container": "#00285d",
+                        "tertiary-container": "#8083ff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "electric-blue": "#3b82f6"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(29, 32, 38, 0.2);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+        .inner-glow {
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-background font-body min-h-screen selection:bg-primary-container/30">
+<!-- Top Navigation Bar (Simplified Branding) -->
+<nav class="sticky top-0 z-50 bg-[#0B0E14]/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center w-full px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl" data-icon="potted_plant">potted_plant</span>
+</div>
+<span class="text-2xl font-black text-white tracking-tighter font-headline">SeedPath</span>
+</div>
+<div></div> <!-- Empty right side -->
+</nav>
+<!-- Main Content Area -->
+<main class="max-w-3xl mx-auto px-6 pt-12 pb-48">
+<!-- Header Section -->
+<header class="text-center mb-16 space-y-4">
+<h1 class="text-4xl md:text-5xl font-bold font-headline text-white tracking-tight">Cuestionario de Evaluación Activa</h1>
+<p class="text-electric-blue font-medium text-lg max-w-xl mx-auto">
+                Cuéntanos tu verdadero yo, no tu yo percibido. Define tus cimientos estratégicos.
+            </p>
+</header>
+<!-- Questionnaire Section -->
+<div class="space-y-8">
+<!-- Card 1: Antecedentes Profesionales -->
+<section class="glass-panel p-8 rounded-lg inner-glow">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="work">work</span>
+<h2 class="text-xl font-semibold font-headline text-white">¿Cuál es tu disciplina profesional primaria?</h2>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-2.5 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 text-white text-sm font-semibold shadow-lg shadow-blue-500/20 active:scale-95 transition-all">
+                        Finanzas
+                    </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-highest text-on-surface-variant text-sm font-medium hover:bg-surface-bright transition-colors">
+                        Tecnología
+                    </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-highest text-on-surface-variant text-sm font-medium hover:bg-surface-bright transition-colors">
+                        Operaciones
+                    </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-highest text-on-surface-variant text-sm font-medium hover:bg-surface-bright transition-colors">
+                        Ventas
+                    </button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-highest text-on-surface-variant text-sm font-medium hover:bg-surface-bright transition-colors">
+                        Marketing
+                    </button>
+<button class="px-6 py-2.5 rounded-full border border-outline-variant/30 text-primary text-sm font-medium hover:border-primary transition-colors flex items-center gap-1">
+                        Otro [+ Agregar]
+                    </button>
+</div>
+</section>
+<!-- Card 2: Capital Disponible -->
+<section class="glass-panel p-8 rounded-lg inner-glow">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="payments">payments</span>
+<h2 class="text-xl font-semibold font-headline text-white">Ingresa manualmente los recursos con los que cuentas.</h2>
+</div>
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-3xl font-bold text-blue-500">$</span>
+<input class="w-full bg-surface-container-lowest/50 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-4xl font-bold text-white pl-12 py-4 transition-all placeholder:text-surface-variant" placeholder="0.00" type="number"/>
+<div class="absolute inset-0 bg-primary-container/5 opacity-0 group-focus-within:opacity-100 transition-opacity pointer-events-none blur-xl"></div>
+</div>
+<p class="mt-4 text-xs text-outline font-medium uppercase tracking-widest">
+                    Entrada de datos crudos, sin autoevaluación.
+                </p>
+</section>
+<!-- Card 3: Visión y Pasión -->
+<section class="glass-panel p-8 rounded-lg inner-glow">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+<h2 class="text-xl font-semibold font-headline text-white">Describe el problema específico que te apasiona resolver.</h2>
+</div>
+<textarea class="w-full bg-surface-container-lowest/50 rounded-lg border-outline-variant/30 focus:border-primary focus:ring-primary/20 text-on-surface p-4 transition-all resize-none" placeholder="ej: Micro-logística para pequeñas empresas en CDMX..." rows="4"></textarea>
+</section>
+<!-- Card 4: Apetito de Riesgo -->
+<section class="glass-panel p-8 rounded-lg inner-glow">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary" data-icon="speed">speed</span>
+<h2 class="text-xl font-semibold font-headline text-white">Evalúa tu perfil de riesgo primario para un nuevo emprendimiento.</h2>
+</div>
+<div class="px-4">
+<input class="w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-blue-500" max="3" min="1" step="1" type="range" value="2"/>
+<div class="flex justify-between mt-6">
+<div class="text-center">
+<span class="block text-xs font-bold text-outline uppercase tracking-tighter">Conservador</span>
+</div>
+<div class="text-center">
+<span class="block text-sm font-bold text-primary uppercase tracking-tighter">Moderado</span>
+<div class="w-1.5 h-1.5 bg-primary rounded-full mx-auto mt-2 shadow-[0_0_10px_rgba(173,198,255,0.8)]"></div>
+</div>
+<div class="text-center">
+<span class="block text-xs font-bold text-outline uppercase tracking-tighter">Alto Crecimiento</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Actions -->
+<footer class="mt-16 flex flex-col items-center gap-8">
+<p class="text-sm text-outline font-medium text-center">
+                Estas entradas crudas alimentan a Gemini Pro para generar tu análisis final.
+            </p>
+<div class="flex items-center gap-6 w-full md:w-auto">
+<button class="px-8 py-4 text-outline font-semibold hover:text-white transition-colors">
+                    Descartar Cambios
+                </button>
+<button class="flex-1 md:flex-none px-10 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full text-white font-bold font-headline tracking-tight shadow-xl shadow-blue-500/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2">
+                    GENERAR MI HIPÓTESIS ✨
+                </button>
+</div>
+</footer>
+</main>
+<!-- Bottom Left Profile (Fixed Positioning) -->
+<div class="fixed bottom-8 left-8 z-50">
+<div class="flex items-center gap-4 bg-surface-container-high/60 backdrop-blur-xl border border-white/10 rounded-2xl p-3 pr-6 shadow-2xl">
+<div class="relative">
+<img alt="Avatar del usuario" class="w-12 h-12 rounded-xl object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxkaXgXawdJUBmJvMVFEC0kuKcftOD8OcfWec5uG-3gKgsprw3bOYtoj0EsnsOD89AotObChKEwSxk9dHfj3YB_ZYfXEVvnn88OLgcZ1cXZfA9PNyWB0whGXEW3mJp6lqzqAixxebIUuImkq23k2IcPXZtjbvQfsOIP8ckEK2H4xIHXH2MuIg0PRk9b3y3Ay4kAdrPmjEaMcavuyTrXSowqeDmoM7DH1usNQ9Sf-1CS0mm2rfENP1vKGIybEYgmPTowqFqcjpVZ7MO"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-surface-container-high rounded-full"></div>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white leading-tight">Julian Rossi</span>
+<span class="text-[10px] font-bold text-primary uppercase tracking-widest">Plan Premium</span>
+</div>
+<div class="h-8 w-[1px] bg-white/10 mx-2"></div>
+<button class="material-symbols-outlined text-slate-400 hover:text-error transition-colors" data-icon="logout">logout</button>
+</div>
+</div>
+</body></html>

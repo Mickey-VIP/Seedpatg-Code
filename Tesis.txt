@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nuestra Tesis | SeedPath</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ffb4ab",
+                    "on-secondary-container": "#c4abff",
+                    "on-secondary-fixed": "#23005c",
+                    "primary-fixed": "#d8e2ff",
+                    "tertiary-container": "#8083ff",
+                    "surface-container-lowest": "#0b0e14",
+                    "on-tertiary-container": "#0d0096",
+                    "on-tertiary": "#1000a9",
+                    "on-surface-variant": "#c2c6d6",
+                    "outline-variant": "#424754",
+                    "on-tertiary-fixed-variant": "#2f2ebe",
+                    "surface-bright": "#363940",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "tertiary-fixed-dim": "#c0c1ff",
+                    "surface-dim": "#10131a",
+                    "inverse-surface": "#e1e2eb",
+                    "surface": "#10131a",
+                    "on-error": "#690005",
+                    "surface-variant": "#32353c",
+                    "surface-tint": "#adc6ff",
+                    "surface-container": "#1d2026",
+                    "inverse-on-surface": "#2e3037",
+                    "secondary": "#d0bcff",
+                    "on-primary": "#002e6a",
+                    "primary": "#adc6ff",
+                    "on-surface": "#e1e2eb",
+                    "inverse-primary": "#005ac2",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-primary-fixed-variant": "#004395",
+                    "on-background": "#e1e2eb",
+                    "background": "#10131a",
+                    "outline": "#8c909f",
+                    "primary-container": "#4d8eff",
+                    "surface-container-low": "#191c22",
+                    "surface-container-high": "#272a31",
+                    "secondary-fixed": "#e9ddff",
+                    "surface-container-highest": "#32353c",
+                    "secondary-container": "#571bc1",
+                    "tertiary-fixed": "#e1e0ff",
+                    "on-secondary-fixed-variant": "#5516be",
+                    "tertiary": "#c0c1ff",
+                    "on-secondary": "#3c0091",
+                    "on-primary-fixed": "#001a42",
+                    "on-error-container": "#ffdad6",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed": "#07006c",
+                    "on-primary-container": "#00285d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(30, 34, 45, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .ghost-border {
+            border: 1px solid rgba(173, 198, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #3B82F6, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body antialiased selection:bg-primary/30">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#10131a]/80 backdrop-blur-2xl border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)]">
+<div class="flex justify-between items-center px-8 h-20 max-w-7xl mx-auto">
+<div class="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent font-['Space_Grotesk'] tracking-tight">
+                SeedPath
+            </div>
+<nav class="hidden md:flex gap-10 font-['Space_Grotesk'] tracking-tight">
+<a class="text-blue-400 border-b-2 border-blue-500 pb-1" href="#">Visión</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Metodología</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Equipo</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] text-white px-6 py-2.5 rounded-full font-medium active:scale-95 transition-transform hover:shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+                    Contactar
+                </button>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto overflow-hidden">
+<!-- Section: Vision (Bento-inspired asymmetrical layout) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-32">
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-highest text-primary text-xs font-medium tracking-wider uppercase">
+<span class="material-symbols-outlined text-sm">architecture</span>
+                    Tesis Editorial
+                </div>
+<h1 class="text-5xl md:text-7xl font-headline font-bold leading-tight tracking-tighter text-on-surface">
+                    Arquitectura de <br/>
+<span class="gradient-text">Nueva Generación</span>
+</h1>
+<p class="text-lg md:text-xl text-on-surface-variant max-w-2xl leading-relaxed">
+                    SeedPath democratiza el acceso a metodologías de Venture Capital usando IA avanzada, permitiendo a emprendedores modelar su visión con rigor arquitectónico.
+                </p>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="aspect-square glass-panel rounded-lg flex items-center justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent opacity-50"></div>
+<img class="w-full h-full object-cover mix-blend-lighten scale-110 group-hover:scale-100 transition-transform duration-700" data-alt="Abstract 3D crystalline structure representing complex data architecture with blue and purple light refractions in dark space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOwxiJqaYh7AhZ7jSjzXkTiT3nryZ0fpgS4UKBhZ2XL5ULbkFKKN6bMxojROe6JJR4_ngYwm5Bb4lU_1dNBFXWpicabk26BiDIRGX_yeuay58i-UCtXR7Hai8AB1iomzlurvHPD7FDHOfrT-07FCEai4Cf9aJvpKjsSsHn4bwMKv9JoI8jDvOPeCBqN9XpQR3dBWEsxiJuhdWgypkxoPTlJgnGScRT5CqtdGeXkB24MVdPvEJnK_0R9z4vRumxNqRCXbaaolzLJF75"/>
+<div class="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-lg"></div>
+</div>
+</div>
+</section>
+<!-- Section: El Modelo (Glass Pilares) -->
+<section class="mb-32">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+<div class="space-y-2">
+<h2 class="text-3xl font-headline font-semibold text-on-surface">El Modelo</h2>
+<p class="text-on-surface-variant">Un flujo algorítmico diseñado para la precisión.</p>
+</div>
+<div class="h-px flex-1 bg-gradient-to-r from-outline-variant/30 to-transparent hidden md:block mb-4 ml-12"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Pilar 1 -->
+<div class="glass-panel p-8 rounded-lg group hover:bg-surface-container-high transition-all duration-500">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+</div>
+<h3 class="text-xl font-headline font-bold mb-3 text-on-surface">1. Extracción de Datos Crudos</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        Capturamos inputs estratégicos del ecosistema para alimentar el motor de análisis con información de alta fidelidad.
+                    </p>
+</div>
+<!-- Pilar 2 -->
+<div class="glass-panel p-8 rounded-lg group hover:bg-surface-container-high transition-all duration-500 border-primary/20 bg-surface-container-high/40">
+<div class="w-12 h-12 rounded-full bg-secondary-container/30 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary" data-icon="psychology">psychology</span>
+</div>
+<h3 class="text-xl font-headline font-bold mb-3 text-on-surface">2. Análisis de Viabilidad Algorítmica</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        Modelado predictivo avanzado que evalúa cada faceta de la venture mediante redes neuronales propietarias.
+                    </p>
+</div>
+<!-- Pilar 3 -->
+<div class="glass-panel p-8 rounded-lg group hover:bg-surface-container-high transition-all duration-500">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="alt_route">alt_route</span>
+</div>
+<h3 class="text-xl font-headline font-bold mb-3 text-on-surface">3. Roadmap de Ejecución</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                        Transformamos el análisis en hitos accionables y medibles, construyendo el camino crítico hacia el éxito.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Section: El Equipo (Circular Cards) -->
+<section class="mb-12">
+<div class="text-center mb-16 space-y-4">
+<h2 class="text-4xl font-headline font-bold text-on-surface">El Equipo</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto">Mentes visionarias fusionando estrategia humana con precisión tecnológica.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-16 md:gap-24">
+<!-- Founder -->
+<div class="flex flex-col items-center group">
+<div class="relative w-48 h-48 mb-6">
+<div class="absolute inset-0 rounded-full bg-gradient-to-br from-primary to-secondary p-1">
+<div class="w-full h-full rounded-full overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Professional portrait of a visionary male founder with confident expression and soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmSf66lpz-zi44ljxeD1afdHlzrZ65HKz_PRO8JxetXX-mS2dXExUJ0GTiILzliZQhYKx50INT1-yN5uq8TVw026jD1KGsviwhdex-vU5LRuY9Kw7y7HWBWjpJ-4OdXUV8CCN1tpLtSragDT8QI9GCxJZvcth-DK9kCiPKOsmchV3bT_RlqBShOrgQX6PwVF7SEm9ozyMRpN5m2us78Hs58YVhklHm4cuZ43BebrX4Ps73ezk5N7EOeim61Xq_XpEc-DSq552-q9HB"/>
+</div>
+</div>
+<div class="absolute -bottom-2 right-4 bg-primary text-on-primary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">Founder</div>
+</div>
+<h4 class="text-xl font-headline font-bold text-on-surface">MickeyVIP</h4>
+<p class="text-primary text-sm font-medium">Founder &amp; Visionary</p>
+</div>
+<!-- Growth -->
+<div class="flex flex-col items-center group">
+<div class="relative w-48 h-48 mb-6">
+<div class="absolute inset-0 rounded-full border border-white/10 p-1">
+<div class="w-full h-full rounded-full overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Headshot of a strategic growth expert with sharp professional features and blue-toned ambient light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh6sKUUqObRIdCrxu_Ntcrqe3LmDZ_kW-g8Sbrulvgf7S6IgF816MSxlkC5S3wJWspfi3YZBX1QU7sWQRhHwFm_0QJZl0_C1bNIgaJ7dttcEiRQOQTkSGkZy6JDTWOrPxAGMsx-SnJ5GTmg0KmUvUqC4hoUP370L7988BLY9eMz2AiApNyvVUhIoEQLqwafX4lnX_TuiG65TLDeoci3_Ly88PsdqqHK7tZE5bsLyjyibwRCIcJS-3O6gsmSjZaRp2XN0Tqtw-mQbrn"/>
+</div>
+</div>
+</div>
+<h4 class="text-xl font-headline font-bold text-on-surface">Salvador Alvarez</h4>
+<p class="text-on-surface-variant text-sm">Growth Strategy</p>
+</div>
+<!-- Tech -->
+<div class="flex flex-col items-center group">
+<div class="relative w-48 h-48 mb-6">
+<div class="absolute inset-0 rounded-full border border-white/10 p-1">
+<div class="w-full h-full rounded-full overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Portrait of a technology lead looking ahead with a focused gaze and high-tech digital atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdC7CBW7vgtnETjoxSzKdD3CJ2dHvFmYZb52PV-cHiyyTHyKAo6DfYEUJK4ZdbyMAWw_ka0Tz5y8U2qx59F6rXS5plk6QSBMJ4Ze_pqVDwt9YVPkIj2NJaOx8yLinJEhZh1VvOZ3K-nUjy3wBIjOA4Xdwo2mALgWLBvmNGj7SA7kln3w4mMUSGbf8s2D28qo-r9bHwGiUw595YgNS_eG_mqWiwcYZ6Xhqnq1GLxNVgmiN3S4hE0gkLYabcUCEUCXSAubJohobL1Mz6"/>
+</div>
+</div>
+</div>
+<h4 class="text-xl font-headline font-bold text-on-surface">Ricardo Gomez</h4>
+<p class="text-on-surface-variant text-sm">Tech Lead</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 mt-auto bg-[#0b0e14] border-t border-white/5 font-['Inter'] text-sm antialiased">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 max-w-7xl mx-auto gap-6">
+<div class="text-lg font-black text-slate-200">
+                SeedPath
+            </div>
+<div class="flex gap-8 items-center">
+<a class="text-white font-semibold hover:text-blue-400 transition-colors" href="#">Landing Page</a>
+<a class="text-slate-500 hover:text-blue-400 transition-colors" href="#">Privacidad</a>
+<a class="text-slate-500 hover:text-blue-400 transition-colors" href="#">Términos</a>
+</div>
+<div class="text-slate-500 opacity-80">
+                © 2024 SeedPath. The Obsidian Architect Blueprint.
+            </div>
+</div>
+</footer>
+</body></html>

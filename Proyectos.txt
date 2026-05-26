@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#c2c6d6",
+                        "on-primary-fixed-variant": "#004395",
+                        "background": "#10131a",
+                        "error": "#ffb4ab",
+                        "surface": "#10131a",
+                        "on-error": "#690005",
+                        "surface-variant": "#32353c",
+                        "on-tertiary": "#1000a9",
+                        "primary": "#adc6ff",
+                        "surface-container-low": "#191c22",
+                        "on-secondary-container": "#c4abff",
+                        "primary-fixed": "#d8e2ff",
+                        "secondary-fixed": "#e9ddff",
+                        "outline": "#8c909f",
+                        "surface-tint": "#adc6ff",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#0d0096",
+                        "primary-container": "#4d8eff",
+                        "outline-variant": "#424754",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "on-tertiary-fixed": "#07006c",
+                        "on-secondary-fixed": "#23005c",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "inverse-primary": "#005ac2",
+                        "surface-container-lowest": "#0b0e14",
+                        "surface-container-highest": "#32353c",
+                        "on-primary": "#002e6a",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary": "#3c0091",
+                        "on-primary-container": "#00285d",
+                        "inverse-on-surface": "#2e3037",
+                        "surface-container-high": "#272a31",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "surface-bright": "#363940",
+                        "inverse-surface": "#e1e2eb",
+                        "on-primary-fixed": "#001a42",
+                        "on-background": "#e1e2eb",
+                        "tertiary-fixed": "#e1e0ff",
+                        "on-surface": "#e1e2eb",
+                        "tertiary-container": "#8083ff",
+                        "tertiary": "#c0c1ff",
+                        "secondary-container": "#571bc1",
+                        "surface-container": "#1d2026",
+                        "surface-dim": "#10131a",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "secondary": "#d0bcff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(25, 28, 34, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .ghost-border {
+            border: 1px solid rgba(140, 144, 159, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-background font-body min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full bg-[#0B0E14]/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-8 h-16 z-50 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent font-['Space_Grotesk']">Mis Semillas</span>
+<nav class="hidden md:flex items-center gap-6 font-['Space_Grotesk'] text-sm tracking-tight">
+<a class="text-blue-400 border-b-2 border-blue-500 pb-1" href="#">Explorar</a>
+<a class="text-slate-400 hover:text-white transition-colors" href="#">Favoritos</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-white/5 transition-all rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-400" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-white/5 transition-all rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-400" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-[#191c22]/50 backdrop-blur-2xl border-r border-white/5 flex flex-col p-6 gap-8 z-[60] font-['Inter'] text-sm font-medium">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="seedling">potted_plant</span>
+</div>
+<div>
+<h1 class="font-['Space_Grotesk'] font-bold text-white leading-none">Semillas</h1>
+<p class="text-[10px] text-slate-500 tracking-widest uppercase">Venture Hub</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-blue-400 rounded-xl hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span>Proyectos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-200 hover:bg-white/10 rounded-xl transition-all hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="archive">archive</span>
+<span>Archivados</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-200 hover:bg-white/10 rounded-xl transition-all hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Equipo</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-200 hover:bg-white/10 rounded-xl transition-all hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analíticas</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/5">
+<div class="flex items-center gap-3 px-4 py-3 text-slate-200 hover:bg-white/10 rounded-xl transition-all cursor-pointer">
+<img alt="MickeyVIP" class="w-10 h-10 rounded-full border-2 border-primary/20" data-alt="A portrait of a playful person wearing a stylish cap, set against a dark moody architectural background with soft blue lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbdB7L2ewXxVcULrVIrsG1NAF4dV2wrl3Pm603is0Xa8FicLATPGtJ_uUfLBSg3NsqF3uD1-gosZsIc1ovvSqLSG56IB3zXe0Dr1tpJet2ZSIePloIPRX4GK2I7OEpghVT42A2wV9Ycbu5gzAqWsdAcVP70VX-7vTPdjAWKMHBrjdAQ--QAkRl-fnawVwhSAOECLuby71Yc3fZ0CzuqrjwpAgE48TnhJnJ4HB3uATsBDdXU8RjZkcjn3dFEWLXVGO9AtJEorTboBxA"/>
+<div class="flex flex-col">
+<span class="text-xs font-semibold">MickeyVIP</span>
+<span class="text-[10px] text-slate-500">Arquitecto Senior</span>
+</div>
+<span class="material-symbols-outlined text-slate-500 ml-auto" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 pt-24 px-12 pb-12">
+<header class="mb-12">
+<h2 class="text-5xl font-headline font-bold text-white mb-2 tracking-tight">Project Vault</h2>
+<p class="text-on-surface-variant max-w-2xl font-light">Bienvenido a su centro de mando editorial. Gestione sus proyectos de capital riesgo con precisión geométrica y profundidad tonal.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Hero Card: SeedPath -->
+<div class="col-span-12 lg:col-span-8 glass-card rounded-lg p-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8">
+<span class="material-symbols-outlined text-blue-400/20 text-9xl transform rotate-12 group-hover:rotate-0 transition-transform duration-700" data-icon="architecture">architecture</span>
+</div>
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center gap-3 mb-6">
+<span class="px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold tracking-widest uppercase flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                Arquitectando
+                            </span>
+<span class="text-on-surface-variant/40 text-xs">ID: SP-0882</span>
+</div>
+<h3 class="text-4xl font-headline font-bold text-white mb-4">SeedPath</h3>
+<p class="text-on-surface-variant max-w-md mb-8">Plataforma de visualización de nodos para el análisis de flujos de capital en etapas tempranas.</p>
+</div>
+<div class="w-full space-y-4">
+<div class="flex justify-between items-end">
+<span class="text-sm font-medium text-white">Progreso de Arquitectura</span>
+<span class="text-2xl font-headline font-bold text-primary">80%</span>
+</div>
+<div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary w-[80%] rounded-full shadow-[0_0_15px_rgba(173,198,255,0.4)]"></div>
+</div>
+<div class="pt-4">
+<button class="bg-gradient-to-r from-primary to-secondary text-on-primary-container px-8 py-3 rounded-xl font-bold flex items-center gap-2 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+                                Abrir Arquitectura
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Card: Side Bento -->
+<div class="col-span-12 lg:col-span-4 glass-card rounded-lg p-8 flex flex-col justify-center items-center text-center">
+<div class="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-4xl text-tertiary" data-icon="token">token</span>
+</div>
+<h4 class="text-white font-headline text-xl font-bold mb-2">Token de Sesión</h4>
+<p class="text-on-surface-variant text-sm mb-6">Su identidad MickeyVIP está verificada para acceso de alta seguridad.</p>
+<div class="w-full h-[1px] bg-white/10 mb-6"></div>
+<div class="grid grid-cols-2 gap-4 w-full">
+<div class="text-left">
+<p class="text-[10px] uppercase text-slate-500 tracking-tighter">Proyectos Activos</p>
+<p class="text-2xl font-bold text-white">12</p>
+</div>
+<div class="text-left">
+<p class="text-[10px] uppercase text-slate-500 tracking-tighter">Colaboradores</p>
+<p class="text-2xl font-bold text-white">04</p>
+</div>
+</div>
+</div>
+<!-- Project Card: Nivelia -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 glass-card rounded-lg p-6 group">
+<div class="flex justify-between items-start mb-12">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="lightbulb">lightbulb</span>
+</div>
+<span class="px-2 py-1 rounded-md bg-tertiary/20 text-tertiary text-[10px] font-bold">IDEA</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-white mb-2">Nivelia</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-2">Protocolo descentralizado para la nivelación de activos sintéticos en mercados emergentes.</p>
+<div class="space-y-2 mb-8">
+<div class="flex justify-between text-[10px] text-slate-400">
+<span>ESTADO</span>
+<span>20%</span>
+</div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[20%]"></div>
+</div>
+</div>
+<button class="w-full py-3 rounded-xl border border-white/10 hover:bg-white/5 text-white font-medium text-sm transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+                    Abrir Arquitectura
+                </button>
+</div>
+<!-- Project Card: CartLab -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 glass-card rounded-lg p-6 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex justify-between items-start mb-12">
+<div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400" data-icon="science">science</span>
+</div>
+<span class="px-2 py-1 rounded-md bg-slate-800 text-slate-400 text-[10px] font-bold">PAUSADO</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-white mb-2 text-slate-400">CartLab</h3>
+<p class="text-on-surface-variant text-sm mb-8 line-clamp-2 opacity-50">Laboratorio de cartografía predictiva para logística autónoma urbana.</p>
+<div class="space-y-2 mb-8">
+<div class="flex justify-between text-[10px] text-slate-500">
+<span>DETENIDO</span>
+<span>0%</span>
+</div>
+<div class="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-slate-700 w-[0%]"></div>
+</div>
+</div>
+<button class="w-full py-3 rounded-xl border border-white/5 bg-white/5 text-slate-500 font-medium text-sm transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+                    Abrir Arquitectura
+                </button>
+</div>
+<!-- Add Project Bento -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 glass-card rounded-lg p-6 border-dashed border-white/10 flex flex-col items-center justify-center text-center hover:bg-white/5 transition-all cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl text-primary/40" data-icon="add_circle">add_circle</span>
+</div>
+<h3 class="text-white font-headline font-bold mb-1">Nueva Semilla</h3>
+<p class="text-slate-500 text-xs px-8">Comience el diseño de una nueva estructura arquitectónica de negocio.</p>
+</div>
+</div>
+</main>
+<!-- Visual Accents -->
+<div class="fixed top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary/10 blur-[120px] rounded-full z-0 pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[10%] w-[400px] h-[400px] bg-tertiary/5 blur-[100px] rounded-full z-0 pointer-events-none"></div>
+</body></html>

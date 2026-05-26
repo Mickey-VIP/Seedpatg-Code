@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SeedPath - Resumen de Arquitectura</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#d0bcff",
+                        "inverse-surface": "#e1e2eb",
+                        "surface-dim": "#10131a",
+                        "tertiary-fixed": "#e1e0ff",
+                        "error": "#ffb4ab",
+                        "tertiary": "#c0c1ff",
+                        "error-container": "#93000a",
+                        "primary-container": "#4d8eff",
+                        "surface-container-high": "#272a31",
+                        "surface-container-highest": "#32353c",
+                        "surface-tint": "#adc6ff",
+                        "surface-bright": "#363940",
+                        "on-primary": "#002e6a",
+                        "secondary-fixed": "#e9ddff",
+                        "on-surface": "#e1e2eb",
+                        "surface-container-low": "#191c22",
+                        "on-primary-container": "#00285d",
+                        "primary": "#adc6ff",
+                        "on-primary-fixed": "#001a42",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "on-secondary-container": "#c4abff",
+                        "on-background": "#e1e2eb",
+                        "inverse-on-surface": "#2e3037",
+                        "on-tertiary": "#1000a9",
+                        "surface-variant": "#32353c",
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-container": "#1d2026",
+                        "on-tertiary-container": "#0d0096",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "secondary-container": "#571bc1",
+                        "outline": "#8c909f",
+                        "tertiary-container": "#8083ff",
+                        "on-secondary": "#3c0091",
+                        "on-primary-fixed-variant": "#004395",
+                        "background": "#10131a",
+                        "outline-variant": "#424754",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "primary-fixed": "#d8e2ff",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "on-tertiary-fixed": "#07006c",
+                        "on-error": "#690005",
+                        "inverse-primary": "#005ac2",
+                        "surface-container-lowest": "#0b0e14",
+                        "surface": "#10131a",
+                        "on-secondary-fixed": "#23005c",
+                        "primary-fixed-dim": "#adc6ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0b0e14;
+            color: #e1e2eb;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(29, 32, 38, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(140, 144, 159, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .glass-glow {
+            box-shadow: inset 0 0 12px rgba(173, 198, 255, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-8 px-4 bg-[#191c22] h-screen w-64 border-r border-white/5 font-['Space_Grotesk'] tracking-tight">
+<div class="mb-10 px-4">
+<h1 class="text-2xl font-bold tracking-tighter text-[#3B82F6]">SeedPath</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 mt-1">Venture Architecture</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-[#adc6ff] font-bold border-r-2 border-[#3B82F6] bg-[#1d2026] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-slate-400 font-medium hover:bg-[#1d2026] hover:text-[#adc6ff] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">architecture</span>
+<span>Architect</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-slate-400 font-medium hover:bg-[#1d2026] hover:text-[#adc6ff] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Venture Modeling</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-slate-400 font-medium hover:bg-[#1d2026] hover:text-[#adc6ff] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span>Market Intelligence</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-slate-400 font-medium hover:bg-[#1d2026] hover:text-[#adc6ff] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">business_center</span>
+<span>Portfolio</span>
+</a>
+</nav>
+<button class="mt-4 mx-2 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] text-white py-3 px-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity active:scale-95">
+<span class="material-symbols-outlined">add</span>
+            New Venture
+        </button>
+<div class="mt-auto flex flex-col gap-1 border-t border-white/5 pt-6">
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-slate-400 font-medium hover:bg-[#1d2026] hover:text-[#adc6ff] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-DEFAULT text-slate-400 font-medium hover:bg-[#1d2026] hover:text-[#adc6ff] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span>Support</span>
+</a>
+<div class="flex items-center gap-3 px-4 mt-4">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-primary-container">
+<img class="w-full h-full object-cover" data-alt="portrait of a professional male architect in a dark studio setting with cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMtSwlrr_zGOZ5ZCm-uD40p9lOFIH7Lk1DrynaNbnmlZMqHLHDxOAot9pMG4yQPtZRouSK71ormpMhTol2ghBqT2Hs5qb-3XHUzWDcctv8DxkJd-wq60TgpLE8nPcdEbm2ItiFUrU9a6rmF3Nl2IOWo0L18TvZukOHnL6PbgKhwZAyUhpRbmBa_YGB1metKri7fFqLpO4SMuLfqfgYoPhZVdjW5aqPaoPAwr9PCFq0JW6juCzD98TZ5rZkAFp4i3D53EH8Golr7RWZ"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-white">Alex Venture</span>
+<span class="text-[10px] text-slate-500">Principal Partner</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between px-12 h-16 bg-transparent backdrop-blur-xl sticky top-0 z-10">
+<div class="flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-[10px] text-[#3B82F6] border-b border-[#3B82F6] pb-1" href="#">Overview</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-[10px] text-slate-500 hover:text-white transition-opacity" href="#">Models</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-[10px] text-slate-500 hover:text-white transition-opacity" href="#">Data</a>
+<a class="font-['Space_Grotesk'] uppercase tracking-widest text-[10px] text-slate-500 hover:text-white transition-opacity" href="#">Export</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">search</span>
+<input class="bg-surface-container-low border-none rounded-full py-1.5 pl-10 pr-4 text-xs w-64 focus:ring-1 focus:ring-primary text-on-surface" placeholder="Search architecture..." type="text"/>
+</div>
+<button class="p-2 text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Editorial Content Canvas -->
+<div class="flex-1 px-12 py-10 max-w-6xl w-full mx-auto">
+<!-- Page Header -->
+<div class="mb-16">
+<span class="text-[#3B82F6] font-['Space_Grotesk'] font-bold text-sm tracking-widest uppercase">SeedPath Project v1.0</span>
+<h2 class="text-6xl font-headline font-bold text-white tracking-tight mt-2">Resumen de Arquitectura</h2>
+<div class="h-1 w-24 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] mt-6 rounded-full"></div>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<!-- Section 1: El Problema (Large Bento) -->
+<div class="col-span-12 lg:col-span-7">
+<section class="glass-card glass-glow p-10 rounded-lg h-full relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-[#3B82F6] opacity-5 blur-[120px]"></div>
+<h3 class="text-2xl font-headline font-semibold text-white mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-[#3B82F6]">warning</span>
+                            El Problema
+                        </h3>
+<div class="space-y-6 text-on-surface-variant font-body leading-relaxed text-lg">
+<p>
+                                El ecosistema actual de startups enfrenta un abismo crítico entre la concepción de la idea y la ejecución escalable. Las incubadoras tradicionales operan bajo un modelo de <span class="text-white font-medium">"talla única"</span> que ignora las complejidades estructurales de los nuevos mercados digitales.
+                            </p>
+<p>
+                                Existe una carencia sistemática de herramientas de <span class="text-primary italic">Venture Architecture</span> que permitan modelar el riesgo antes de la primera línea de código. Esta brecha resulta en un desperdicio de capital del 40% en etapas tempranas debido a fallos evitables en la tesis de negocio.
+                            </p>
+</div>
+<div class="mt-10 grid grid-cols-2 gap-4">
+<div class="bg-surface-container-high/40 p-4 rounded-DEFAULT border border-white/5">
+<p class="text-[10px] uppercase text-slate-500 tracking-wider">Gap de Mercado</p>
+<p class="text-2xl font-headline font-bold text-[#adc6ff] mt-1">82%</p>
+<p class="text-xs text-slate-400 mt-1">Falta de diseño estructural</p>
+</div>
+<div class="bg-surface-container-high/40 p-4 rounded-DEFAULT border border-white/5">
+<p class="text-[10px] uppercase text-slate-500 tracking-wider">Tasa de Desperdicio</p>
+<p class="text-2xl font-headline font-bold text-tertiary mt-1">$4.2M</p>
+<p class="text-xs text-slate-400 mt-1">Media anual por portfolio</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Section 3: Market-Fit (Small Bento) -->
+<div class="col-span-12 lg:col-span-5">
+<section class="glass-card p-10 rounded-lg h-full flex flex-col">
+<h3 class="text-2xl font-headline font-semibold text-white mb-8">Market-Fit</h3>
+<div class="flex-1 flex items-end gap-3 min-h-[200px] mb-6">
+<div class="flex-1 bg-surface-container-highest group relative rounded-t-sm h-[30%] hover:h-[40%] transition-all duration-500">
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-slate-500">Q1</span>
+</div>
+<div class="flex-1 bg-surface-container-highest group relative rounded-t-sm h-[55%] hover:h-[65%] transition-all duration-500">
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-slate-500">Q2</span>
+</div>
+<div class="flex-1 bg-primary/80 group relative rounded-t-sm h-[85%] hover:h-[95%] transition-all duration-500 shadow-[0_0_20px_rgba(173,198,255,0.3)]">
+<div class="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-primary">Q3</span>
+</div>
+<div class="flex-1 bg-surface-container-highest group relative rounded-t-sm h-[65%] hover:h-[75%] transition-all duration-500">
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-slate-500">Q4</span>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant italic border-l-2 border-primary pl-4">
+                            Proyección de alineación basada en el análisis sintético de 12,000 puntos de datos del sector Venture Capital.
+                        </p>
+</section>
+</div>
+<!-- Section 2: Tesis de Negocio (Full Width) -->
+<div class="col-span-12">
+<section class="glass-card p-10 rounded-lg">
+<div class="flex items-center justify-between mb-10">
+<div>
+<h3 class="text-2xl font-headline font-semibold text-white">Tesis de Negocio</h3>
+<p class="text-slate-500 text-sm mt-1">Revenue Model Financial Analysis (LAF)</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container-highest rounded-full text-[10px] font-bold text-primary uppercase">Auditado</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full text-[10px] font-bold text-tertiary uppercase">Proyectado</span>
+</div>
+</div>
+<div class="overflow-hidden">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[10px] uppercase tracking-[0.2em] text-slate-500 font-bold border-b border-white/5">
+<th class="pb-4 font-normal">Métrica de Arquitectura</th>
+<th class="pb-4 font-normal">Fase I (MVP)</th>
+<th class="pb-4 font-normal">Fase II (Escala)</th>
+<th class="pb-4 font-normal text-right">Impacto LAF</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="py-6 font-medium text-white">Customer Acquisition Cost (eCAC)</td>
+<td class="py-6 text-slate-400">$12.40</td>
+<td class="py-6 text-slate-400">$8.15</td>
+<td class="py-6 text-right font-headline font-bold text-primary">-34.2%</td>
+</tr>
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="py-6 font-medium text-white">Lifetime Value (LTV)</td>
+<td class="py-6 text-slate-400">$850</td>
+<td class="py-6 text-slate-400">$1,420</td>
+<td class="py-6 text-right font-headline font-bold text-primary">+67.1%</td>
+</tr>
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="py-6 font-medium text-white">Churn Rate Estructural</td>
+<td class="py-6 text-slate-400">4.2%</td>
+<td class="py-6 text-slate-400">1.8%</td>
+<td class="py-6 text-right font-headline font-bold text-primary">-57.0%</td>
+</tr>
+<tr class="group hover:bg-white/5 transition-colors">
+<td class="py-6 font-medium text-white">Burn Multiple Target</td>
+<td class="py-6 text-slate-400">1.5x</td>
+<td class="py-6 text-slate-400">0.8x</td>
+<td class="py-6 text-right font-headline font-bold text-primary">Eficiencia ++</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- Footer / Technical Specs -->
+<footer class="mt-auto px-12 py-8 border-t border-white/5 text-slate-600 text-[10px] flex justify-between items-center bg-surface-container-lowest">
+<div>© 2024 SEEDPATH VENTURE ARCHITECTURE CORE</div>
+<div class="flex gap-6">
+<span>ENCRYPTED CONNECTION (SSL/TLS 1.3)</span>
+<span>SYSTEM STATUS: <span class="text-primary font-bold">OPTIMAL</span></span>
+</div>
+</footer>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-10 right-10 z-50 group">
+<div class="absolute inset-0 bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity rounded-full"></div>
+<div class="relative bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] text-white px-8 py-5 rounded-full font-headline font-bold text-sm tracking-widest flex items-center gap-4 shadow-2xl active:scale-95 transition-transform">
+<span>EXPORTAR PITCH DECK (PDF)</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">download</span>
+</div>
+</button>
+</body></html>

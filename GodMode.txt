@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SeedPath - Bienvenido Arquitecto</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#e1e0ff",
+                        "on-tertiary": "#1000a9",
+                        "secondary-container": "#571bc1",
+                        "surface-bright": "#363940",
+                        "tertiary": "#c0c1ff",
+                        "on-surface": "#e1e2eb",
+                        "surface-tint": "#adc6ff",
+                        "on-tertiary-container": "#0d0096",
+                        "primary-fixed": "#d8e2ff",
+                        "error": "#ffb4ab",
+                        "primary": "#adc6ff",
+                        "surface-container-highest": "#32353c",
+                        "on-primary-fixed-variant": "#004395",
+                        "secondary": "#d0bcff",
+                        "on-tertiary-fixed-variant": "#2f2ebe",
+                        "inverse-primary": "#005ac2",
+                        "surface-container-low": "#191c22",
+                        "on-tertiary-fixed": "#07006c",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "outline-variant": "#424754",
+                        "tertiary-container": "#8083ff",
+                        "surface-container-high": "#272a31",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#00285d",
+                        "primary-container": "#4d8eff",
+                        "on-primary-fixed": "#001a42",
+                        "surface-variant": "#32353c",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0b0e14",
+                        "error-container": "#93000a",
+                        "surface": "#10131a",
+                        "on-secondary-fixed": "#23005c",
+                        "inverse-surface": "#e1e2eb",
+                        "on-surface-variant": "#c2c6d6",
+                        "on-primary": "#002e6a",
+                        "on-background": "#e1e2eb",
+                        "inverse-on-surface": "#2e3037",
+                        "surface-dim": "#10131a",
+                        "background": "#10131a",
+                        "tertiary-fixed-dim": "#c0c1ff",
+                        "on-secondary-container": "#c4abff",
+                        "on-secondary": "#3c0091",
+                        "surface-container": "#1d2026",
+                        "secondary-fixed": "#e9ddff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "outline": "#8c909f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(16, 19, 26, 0.6);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(173, 198, 255, 0.1);
+        }
+        .glass-input {
+            background: rgba(11, 14, 20, 0.4);
+            border: 1px solid rgba(66, 71, 84, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-input:focus {
+            border-color: #3B82F6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+            outline: none;
+        }
+        .bg-obsidian-gradient {
+            background: radial-gradient(circle at top right, #1d2026 0%, #0b0e14 100%);
+        }
+        .action-gradient {
+            background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest font-body text-on-surface min-h-screen flex items-center justify-center p-6 bg-obsidian-gradient">
+<div class="w-full max-w-md flex flex-col items-center">
+<!-- Logo Section -->
+<div class="mb-10 flex flex-col items-center gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-4xl text-[#3B82F6]" data-icon="potted_plant">potted_plant</span>
+<h1 class="font-headline text-3xl font-bold tracking-tighter text-[#3B82F6]">SeedPath</h1>
+</div>
+</div>
+<!-- Unified Login Card -->
+<main class="glass-card w-full rounded-lg p-10 shadow-2xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 action-gradient opacity-50"></div>
+<div class="mb-8 text-center">
+<h2 class="font-headline text-3xl font-bold text-white mb-2">Bienvenido, Arquitecto</h2>
+<p class="text-slate-400 text-sm">Inicia sesión para continuar construyendo tu visión.</p>
+</div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="text-xs font-medium uppercase tracking-widest text-slate-500 ml-1">Correo Electrónico</label>
+<input class="glass-input w-full px-4 py-4 rounded-DEFAULT text-white placeholder-slate-600" placeholder="julian.rossi@seedpath.io" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-medium uppercase tracking-widest text-slate-500 ml-1">Contraseña</label>
+<input class="glass-input w-full px-4 py-4 rounded-DEFAULT text-white placeholder-slate-600" placeholder="••••••••" type="password"/>
+</div>
+<div class="flex justify-end">
+<a class="text-xs text-[#3B82F6] hover:text-[#8B5CF6] transition-colors" href="#">¿Olvidaste tu contraseña?</a>
+</div>
+<button class="action-gradient w-full py-4 rounded-full font-headline font-bold text-white text-lg shadow-lg hover:scale-[1.02] active:scale-95 transition-all" type="submit">
+                    Entrar
+                </button>
+</form>
+<div class="mt-8 relative">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/30"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase">
+<span class="bg-[#141820] px-4 text-slate-500 tracking-widest">O continúa con</span>
+</div>
+</div>
+<!-- Social Auth -->
+<div class="mt-8 grid grid-cols-2 gap-4">
+<button class="glass-input flex items-center justify-center gap-2 py-3 rounded-DEFAULT hover:bg-surface-container-high transition-colors">
+<img alt="Google" class="w-5 h-5 grayscale opacity-70" data-alt="minimalist google logo icon with clean grayscale aesthetic and subtle shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXCAOY_Ul3Hun8csa2ZUxs0oyF7_j1g8-MRV2H2SDZxmX5pg4lZxM4O2uEYIJmzVOl2cP8UB1RBPxD76-PSqGTrQymd5nM4NHdhOJymQ1nGgkuRyUeZboR1KsoaJI1rTwZUOxAmTq37jJkgcVjEFUHhgeqemlFqC5StTl2Ul-CmG36AaHc2U_O0A4H_GNX0Rx1BYNSrQoZ2tNuiKB0nXXXFgXiuPrxFeO7N15O1sdIzYnCniFMnCFU-I6RGi2pZPBi4Qv3HQRDNG0N"/>
+<span class="text-sm font-medium">Google</span>
+</button>
+<button class="glass-input flex items-center justify-center gap-2 py-3 rounded-DEFAULT hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-xl text-slate-400" data-icon="terminal">terminal</span>
+<span class="text-sm font-medium">GitHub</span>
+</button>
+</div>
+<div class="mt-10 text-center">
+<p class="text-sm text-slate-400">
+                    ¿No tienes cuenta? 
+                    <a class="text-[#3B82F6] font-semibold hover:underline decoration-2 underline-offset-4 transition-all" href="#">Regístrate gratis</a>
+</p>
+</div>
+</main>
+</div>
+<!-- Footer Identity: Julian Rossi -->
+<!-- Background Decoration -->
+<div class="fixed top-0 right-0 -z-10 w-[500px] h-[500px] bg-[#3B82F6] opacity-[0.03] blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2"></div>
+<div class="fixed bottom-0 left-0 -z-10 w-[600px] h-[600px] bg-[#8B5CF6] opacity-[0.03] blur-[150px] rounded-full -translate-x-1/2 translate-y-1/2"></div>
+<!-- Global Footer Component (Minimalist Integration) -->
+<footer class="fixed bottom-0 w-full flex flex-col md:flex-row justify-between items-center px-12 py-6 w-full opacity-80 hover:opacity-100 transition-all">
+<div class="hidden md:block">
+<span class="font-label text-xs uppercase tracking-widest text-slate-500">© 2024 SeedPath. Todos los derechos reservados.</span>
+</div>
+<div class="flex gap-8">
+<a class="font-label text-xs uppercase tracking-widest text-slate-500 hover:text-[#8B5CF6] transition-all" href="#">Privacidad</a>
+<a class="font-label text-xs uppercase tracking-widest text-slate-500 hover:text-[#8B5CF6] transition-all" href="#">Términos</a>
+<a class="font-label text-xs uppercase tracking-widest text-slate-500 hover:text-[#8B5CF6] transition-all" href="#">Contacto</a>
+</div>
+</footer>
+</body></html>
